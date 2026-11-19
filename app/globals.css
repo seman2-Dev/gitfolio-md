@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-paper: 250 250 250;
+  --color-card: 255 255 255;
+  --color-ink: 24 24 27;
+  --color-accent: 79 70 225;
+  --color-accent-dark: 67 56 202;
+  --color-accent-soft: 238 242 255;
+  --color-accent-on: 255 255 255;
+}
+
+html,
+body {
+  background: rgb(var(--color-paper));
+  color: rgb(var(--color-ink));
+}
+
+html[data-page-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: 9 9 11;
+  --color-card: 24 24 27;
+  --color-ink: 250 250 250;
+  --color-accent: 129 140 248;
+  --color-accent-dark: 165 180 252;
+  --color-accent-soft: 49 46 129;
+  --color-accent-on: 9 9 11;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #e0e7ff;
+}
+
+html[data-page-theme='dark'] ::selection {
+  background: #3730a3;
+}
+
+@layer components {
+  .field-input {
+    @apply w-full rounded-lg border border-ink/15 bg-card px-3 py-2 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-accent focus:ring-2 focus:ring-accent/20;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-ink/85;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-accent-on hover:bg-accent-dark;
+  }
+  .btn-ghost {
+    @apply btn border border-ink/15 bg-card text-ink hover:border-ink/30 hover:bg-paper;
+  }
+  .panel-card {
+    @apply rounded-xl border border-ink/10 bg-card p-3.5 shadow-soft;
+  }
+}
+
+/* ---------- GitHub-flavoured preview ---------- */
+.gh {
+  --gh-bg: #ffffff;
+  --gh-fg: #1f2328;
+  --gh-muted: #656d76;
+  --gh-border: #d0d7de;
+  --gh-link: #0969da;
+  --gh-code: #f6f8fa;
+  background: var(--gh-bg);
+  color: var(--gh-fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+.gh[data-gh='dark'] {
+  --gh-bg: #0d1117;
+  --gh-fg: #e6edf3;
+  --gh-muted: #8b949e;
+  --gh-border: #30363d;
+  --gh-link: #58a6ff;
+  --gh-code: #161b22;
+}
+.gh h1,
+.gh h2,
+.gh h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 24px 0 16px;
+}
+.gh h2 {
+  font-size: 1.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--gh-border);
+}
+.gh h3 {
+  font-size: 1.25em;
+}
+.gh p {
+  margin: 0 0 16px;
+}
+.gh a {
+  color: var(--gh-link);
+  text-decoration: none;
+}
+.gh a:hover {
+  text-decoration: underline;
+}
+.gh ul {
+  padding-left: 2em;
+  margin: 0 0 16px;
+  list-style: disc;
+}
+.gh blockquote {
+  margin: 0 0 16px;
+  padding: 0 1em;
+  color: var(--gh-muted);
+  border-left: 0.25em solid var(--gh-border);
+}
+.gh table {
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+.gh th,
+.gh td {
+  border: 1px solid var(--gh-border);
+  padding: 6px 13px;
+  text-align: left;
+}
+.gh img {
+  max-width: 100%;
+  display: inline-block;
+  vertical-align: middle;
+}
+.gh .gh-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  margin: 0 4px 6px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.gh .gh-badge.flat {
+  height: 20px;
+  padding: 0 8px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  border-radius: 3px;
+}
+.gh .gh-badge.square {
+  height: 20px;
+  padding: 0 8px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  border-radius: 0;
+}
+.gh code {
+  background: var(--gh-code);
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  font-size: 85%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.gh pre {
+  background: var(--gh-code);
+  padding: 16px;
+  border-radius: 6px;
+  overflow: auto;
+  line-height: 1.45;
+}
+.gh pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 100%;
+}
+.gh hr {
+  height: 1px;
+  background: var(--gh-border);
+  border: 0;
+  margin: 24px 0;
+}
+.gh details {
+  margin-bottom: 16px;
+}
+.gh summary {
+  cursor: pointer;
+}
+
+.checker {
+  background-image: linear-gradient(45deg, rgba(9, 9, 11, 0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(9, 9, 11, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(9, 9, 11, 0.04) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(9, 9, 11, 0.04) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(9, 9, 11, 0.25) transparent;
+}
+
+@keyframes githubColorCycle {
+  from {
+    filter: hue-rotate(0deg) drop-shadow(0 0 5px currentColor);
+  }
+
+  to {
+    filter: hue-rotate(360deg) drop-shadow(0 0 5px currentColor);
+  }
+}
+
+.animate-github-color {
+  animation: githubColorCycle 8s linear infinite;
+}
+
+/* ---------- Landing page motion ---------- */
+@keyframes pc-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: pc-marquee 55s linear infinite;
+}
+
+.animate-marquee-rev {
+  animation: pc-marquee 65s linear infinite reverse;
+}
+
+@keyframes pc-floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-floaty {
+  animation: pc-floaty 6s ease-in-out infinite;
+}
+
+/* Faint grid backdrop that fades out toward the hero edges */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--color-ink) / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--color-ink) / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 25%, transparent 75%);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-github-color,
+  .animate-marquee,
+  .animate-marquee-rev,
+  .animate-floaty,
+  .animate-ping {
+    animation: none !important;
+  }
+}
