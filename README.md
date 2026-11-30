@@ -1,103 +1,141 @@
-# Gitfolio.md
+# Gitfolio.md (Let's Contribute)
 
-An all-in-one GitHub profile & README builder. Import a GitHub username, choose sections, customise themes, preview live, then copy or download a ready-to-use `README.md`.
+Gitfolio.md is a GitHub profile README builder. Import a public GitHub profile, select and style sections, then preview and export a polished `README.md`—without hand-writing Markdown or designing graphics.
 
-**Status:** frontend and backend complete (Next.js API routes in the same project).
+The site includes a curated gallery and an interactive 3D hero. The builder provides a live GitHub-style preview and exports Markdown with generated SVG cards.
+
+> Gitfolio.md is an independent project. It is not affiliated with, endorsed by, or sponsored by GitHub, Inc. GitHub and related marks are trademarks of GitHub, Inc.; other product and company names belong to their respective owners.
+
+## Features
+
+- Import a GitHub username or profile URL and use public profile, repository, and language data.
+- Build a profile from 15 configurable sections, with 10 design templates per section (150 designs total).
+- Reorder sections, edit profile content, and customize colors, gradients, fonts, borders, and corner radius.
+- Preview desktop or mobile layouts with GitHub light or dark styling; inspect the generated Markdown.
+- Copy or download the finished profile README.
+- Save designs in the browser, or create shareable links when the app's share API is available.
+- Generate SVG banners, repository cards, statistics, language charts, activity charts, trophies, social icons, and visitor counters.
 
 ## Getting started
+
+### Requirements
+
+- Node.js 18.17 or newer
+- npm
+
+### Install and run
 
 ```bash
 npm install
 npm run dev
-# open http://localhost:3000
 ```
 
-Other scripts: `npm run build`, `npm run start`, `npm run typecheck`.
+Open [http://localhost:3000](http://localhost:3000). Visit `/builder` to start creating a profile.
 
-## What's in the frontend
+### Available commands
 
-- `/` landing page with real generated sample cards
-- `/builder` editor with four tabs (Profile, Sections, Theme, Content), live preview (desktop/mobile, GitHub light/dark), and Markdown view (full README or per section)
-- 15 sections, each with multiple designs; drag or arrow-button reordering
-- 8 theme presets plus custom colours, gradient/solid, font, radius, border
-- Import from GitHub (username or URL), featured repos from `owner/repo` or URL
-- Copy Markdown, download `README.md`, shareable links (design stored in the URL fragment)
-- Designs autosave to `localStorage`
-
-## Designs: 10 per section
-
-Every section ships with ten designs, shown as live thumbnails in the Sections tab.
-
-| Section | Designs |
+| Command | Description |
 | --- | --- |
-| Banner | wave, gradient, minimal, grid, terminal, aurora, glass, orbit, split, neon |
-| Introduction | plain, list, hello, typing, card, hero, meta, split, terminal, badges |
-| About | plain, quote, facts, centered, details, tip, card, duo, aside, strip |
-| Skills | badges, flat, square, icons, stack, social, grouped, centered, grid, list |
-| Statistics | classic, compact, rings, bars, glass, cards, hero, progress, chips, minimal |
-| Languages | bars, stacked, donut, pills, tiles, cards, orbit, gradient, leaderboard, split |
-| Repositories | card, compact, minimal, glow, featured, project, showcase, glass, stripe, brutal |
-| Activity | heatmap, dots, bars, wave, streak, calendar, pulse, columns, year, gradient |
-| Trophies | classic, flat, shield, medal, strip, cards, hex, podium, rows, plates |
-| Social | badges, flat, text, square, icons, social, gloss, list, table, centered |
-| Experience | timeline, table, cards, compact, details, grid, quote, chips, stacked, rows |
-| Contact | list, inline, badges, table, centered, cards, social, cta, grid, hero |
-| Visitors | badge, card, digits, pill, bar, glass, eye, counter, gradient, spark |
-| Custom | markdown, callout, centered, details, boxed, tip, split, quote, banner, spoiler |
-| Footer & Navigation | top, line, wave, nav, signature, columns, heart, end, badges, copyright |
+| `npm run dev` | Start the development server |
+| `npm run typecheck` | Run TypeScript without emitting files |
+| `npm run build` | Create the production build |
+| `npm run start` | Serve the production build |
+| `npm run smoke` | Run backend and end-to-end smoke checks; build first |
 
-GitHub strips `<style>` blocks and `class` attributes from READMEs, so rich card designs are drawn as SVG images
-(identical in the preview and on GitHub) rather than HTML + CSS. Brand logos in the social bubbles are baked-in
-simple-icons paths (CC0); logos remain trademarks of their owners.
+## Design catalog
 
-## Architecture notes
+Every section has 10 templates. Choose templates in the builder's **Sections** tab.
 
-- `lib/svg.ts`, `lib/svg-variants.ts` and `lib/svg-modern.ts` hold pure SVG generators. The builder preview and the backend image endpoints share them, so previews and hosted images match exactly.
-- `lib/api.ts` tries `/api/...` first and falls back to the public GitHub API directly from the browser if the backend is unavailable or rate-limited.
-- `lib/markdown.ts` generates image URLs of the form `${baseUrl}/api/{banner|card|stats|languages|activity|trophies|visitors}?...&theme=...`. Set the base URL in the Content tab.
-- Untrusted input (share links, localStorage) is rebuilt through `lib/config.ts`; colours are hex-validated and all SVG text is escaped.
-
-## Backend API
-
-| Endpoint | Purpose |
+| Section | Templates |
 | --- | --- |
-| `GET /api/banner?title&subtitle&template` | Banner SVG |
-| `GET /api/card?repo=owner/repo&template` | Repository card SVG |
-| `GET /api/stats?user&template` | Stats SVG with rank ring |
-| `GET /api/languages?user&template` | Top-languages SVG |
-| `GET /api/activity?user&template` | Contribution heatmap SVG (real data with `GITHUB_TOKEN`, otherwise a clearly labelled sample) |
-| `GET /api/trophies?user&template` | Trophies SVG |
-| `GET /api/typing?lines=a\|b\|c&size` | Animated typing-text SVG (SMIL, plays inside GitHub `<img>`) |
-| `GET /api/social?p=github` | Glossy brand-logo bubble for a social link |
-| `GET /api/divider?shape=line\|wave\|dots` | Decorative divider SVG |
-| `GET /api/visitors?id&template` | Visitor counter SVG (one count per IP per 30 min, never cached) |
-| `GET /api/github/user/:login` | Cached profile + repos JSON |
-| `GET /api/github/repo/:owner/:repo` | Cached repository JSON |
-| `POST /api/share` · `GET /api/share/:id` | Save / load a design (content-addressed short links) |
-| `GET /api/health` | Status (reports whether a token / persistent store is configured, never their values) |
+| Banner | Wave, Gradient, Minimal, Grid, Terminal, Aurora, Glass, Orbit, Split, Neon |
+| Introduction | Plain, Details, Centered hero, Typing text, Profile card, Hero glow, Meta pills, Split card, Terminal, Info badges |
+| About Me | Plain, Quote, Highlights, Centered, Collapsible, Tip alert, Card box, Highlights duo, Aside quote, Bio strip |
+| Skills & Technologies | Bold badges, Flat badges, Square badges, Icon row, Tech stack table, Social badges, Grouped, Centered cloud, Grid table, Category list |
+| GitHub Statistics | Classic, Compact, Rings, Bars, Glow, Stat cards, Hero number, Progress, Chips, Minimal lines |
+| Programming Languages | Bars, Stacked, Donut, Pills, Tiles, Language cards, Orbit wheel, Gradient bar, Leaderboard, Split labels |
+| Featured Repositories | Card, Compact, Minimal, Glow card, Featured, Project card, Showcase, Glass card, Accent stripe, Neo brutal |
+| Contribution Activity | Squares, Dots, Weekly bars, Wave, Streaks, Calendar, Pulse, Columns, Year summary, Gradient heat |
+| Trophies & Achievements | Classic, Flat, Shields, Medals, Strip, Trophy cards, Hex badges, Podium, Ranked rows, Plates |
+| Social Media Links | Bold badges, Flat badges, Text links, Square badges, Blob icons, Social style, Glossy bubbles, Link list, Link table, Centered row |
+| Education & Experience | Timeline, Table, Cards, Compact list, Collapsible, Grid cards, Quote blocks, Chips, Stacked lines, Emoji rows |
+| Contact Information | List, Inline, Badges, Table, Centered, Contact cards, Social badges, CTA button, Grid, Hero line |
+| Footer & Navigation | Back to top, Glow line, Wave, Quick links, Signature, Columns, Heart note, Minimal end, Link badges, Copyright |
+| Visitor Counter | Badge, Card, Digits, Pill, Bar, Glass pill, Eye counter, Odometer, Gradient pill, Spark bars |
+| Custom Section | Markdown, Callout, Centered, Collapsible, Boxed, Tip alert, Split columns, Quote box, Ruled banner, Spoiler |
 
-All image endpoints also accept the theme query: `theme`, `bg`, `bg2`, `text`, `muted`, `accent`, `border`, `gradient`, `font`, `radius`, `border`.
+## Configuration
 
-### Security model
+The app runs without credentials. For optional server-side features, set environment variables in `.env.local`:
 
-- Every input is validated (zod + the shared validators); unknown templates fall back to defaults, colours must be hex, usernames and repos must match GitHub's rules, and `owner/repo` URLs are rejected.
-- Outbound requests only go to the configured GitHub API host, with path segments built from validated, URL-encoded values and redirects disabled (no SSRF).
-- All dynamic SVG text is escaped; responses carry `nosniff` and a sandboxed CSP so they can never run script.
-- Share payloads are size-capped while streaming, rebuilt through `sanitizeConfig` (unsafe URLs and bad colours dropped, unknown keys discarded) and stored with a 1-year TTL.
-- Rate limits per IP: 180/min images, 60/min JSON, 20/min share. Upstream calls are cached (10 min users/repos, 1 h activity), deduplicated while in flight, and unknown users are negatively cached; a GitHub rate-limit response pauses upstream calls for 30 s.
-- The GitHub token lives only in server code (`server-only` import fails the build if a client component touches it).
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_TOKEN` | Optional GitHub token. Increases API rate limits and enables real contribution activity data. |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST endpoint for persistent share links and visitor counts. |
+| `UPSTASH_REDIS_REST_TOKEN` | Token for the Upstash Redis REST endpoint. |
+| `DATA_DIR` | Directory for the local JSON-backed store when Upstash is not configured. Use persistent storage in production. |
+| `GITHUB_API_URL` | Operator-controlled GitHub API base URL; primarily useful for tests with a mock API. |
 
-### Deployment notes
+Keep tokens private and out of source control. The `/api/health` endpoint reports whether optional services are configured, but never returns their credentials.
 
-- Set `GITHUB_TOKEN` for 5,000 requests/hour and real activity graphs.
-- Set `UPSTASH_REDIS_REST_URL`/`TOKEN` on Vercel or any serverless host so share links and visitor counts survive restarts. Without it, a JSON file store is used (`DATA_DIR`), which needs a persistent volume.
-- The in-memory rate limiter and caches are per instance. Behind multiple instances, add a shared limiter or WAF rule in front for strict global limits. The client IP comes from `x-forwarded-for`, so only deploy behind a proxy you trust to set it.
-- GitHub's image proxy (camo) fetches images from a small set of IPs, so visitor counts dedupe more aggressively there; this is a known limit of any README counter.
+## API
 
-### Tests
+Image routes accept a `template` query parameter where applicable. Theme options can be passed as query parameters (`theme`, `bg`, `bg2`, `text`, `muted`, `accent`, `gradient`, `font`, `radius`, and `border` for border width).
 
-`npm run build && npm run smoke` starts a mock GitHub API plus the production server and runs 47 end-to-end checks (including every image template) (validation, escaping/XSS, caching, rate limiting, share round-trip, counters, headers).
+| Route | Purpose |
+| --- | --- |
+| `GET /api/banner` | Generate a profile banner SVG |
+| `GET /api/card?repo=owner/repo` | Generate a repository card SVG |
+| `GET /api/stats?user=username` | Generate a GitHub statistics SVG |
+| `GET /api/languages?user=username` | Generate a top-languages SVG |
+| `GET /api/activity?user=username` | Generate a contribution activity SVG |
+| `GET /api/trophies?user=username` | Generate a trophies SVG |
+| `GET /api/visitors?id=profile-id` | Generate a visitor counter SVG |
+| `GET /api/typing?lines=one%7Ctwo` | Generate an animated typing SVG |
+| `GET /api/social?p=github` | Generate a social platform icon SVG |
+| `GET /api/divider?shape=wave` | Generate a decorative divider SVG |
+| `GET /api/github/user/:login` | Fetch a GitHub profile and repositories |
+| `GET /api/github/repo/:owner/:repo` | Fetch a GitHub repository |
+| `POST /api/share` | Save a sanitized design and return a share ID |
+| `GET /api/share/:id` | Load a shared design |
+| `GET /api/health` | Report service status without exposing secrets |
+
+The browser client tries the app's GitHub API routes first, then falls back to GitHub's public REST API if the backend is unavailable. Share links and visitor counts require the app API.
+
+## How it works
+
+- `app/` contains the landing page, builder, share viewer, and API routes.
+- `components/BuilderClient.tsx` coordinates the editor panels and live preview.
+- `lib/markdown.ts` generates the exported README Markdown.
+- `lib/svg.ts`, `lib/svg-variants.ts`, `lib/svg-modern.ts`, and `lib/svg-core.ts` generate the SVG designs.
+- The SVG generators are shared between the browser preview and API routes, keeping the design output consistent.
+- `lib/config.ts` sanitizes imported or persisted configuration before use.
+
+GitHub strips styles and CSS classes from profile README HTML. The builder therefore renders its rich designs as SVG images rather than relying on embedded styles.
+
+## Security and operations
+
+- User-provided configuration is validated and sanitized; dynamic SVG text is escaped.
+- API responses include security headers, and SVG responses use a restrictive sandboxed Content Security Policy.
+- GitHub requests use validated path segments and the configured API host; user input cannot choose an outbound request host.
+- In-memory rate limits are 180 image requests, 60 GitHub data requests, and 20 share requests per IP per minute, per server instance.
+- Without Upstash, the local JSON store uses `DATA_DIR` or the operating system's temporary directory. Temporary or ephemeral storage is not durable across restarts or serverless instances.
+- Behind a proxy, configure it to set trusted client IP headers. The built-in rate limiter is per instance; use a shared limiter or WAF for strict limits across multiple instances.
+
+Generated README content may link to external services such as GitHub, Shields.io, and skillicons.dev. Those services are not bundled with this project and are subject to their own availability and terms.
+
+## Tests
+
+Run the production build before the smoke suite:
+
+```bash
+npm run typecheck
+npm run build
+npm run smoke
+```
+
+The smoke suite starts a mock GitHub API and the production server, then checks API validation, SVG output, rate limits, caching, response headers, and share-link behavior. It uses ports `4545` and `4546`; make sure they are available. No real GitHub token or external service is required.
 
 ## License
 
-MIT
+This project is distributed under the MIT License. See [LICENSE.md](./LICENSE.md).
