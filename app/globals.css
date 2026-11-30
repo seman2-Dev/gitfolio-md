@@ -33,6 +33,7 @@ html[data-page-theme='dark'] {
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 ::selection {
@@ -49,6 +50,13 @@ html[data-page-theme='dark'] ::selection {
   }
   .btn {
     @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50;
+    transform: translateY(0);
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
   }
   .btn-primary {
     @apply btn bg-ink text-paper hover:bg-ink/85;
@@ -61,6 +69,41 @@ html[data-page-theme='dark'] ::selection {
   }
   .panel-card {
     @apply rounded-xl border border-ink/10 bg-card p-3.5 shadow-soft;
+  }
+}
+
+
+.builder-header {
+  box-shadow: 0 1px 12px rgb(9 9 11 / 0.04);
+}
+
+.hero-card-scene {
+  perspective: 1400px;
+}
+
+.hero-card-depth {
+  transform: rotateX(0.5deg) rotateY(-0.5deg);
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.hero-card-back,
+.hero-card-front {
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-card-scene:hover .hero-card-depth {
+    transform: rotateX(3deg) rotateY(-4deg);
+  }
+
+  .hero-card-scene:hover .hero-card-back {
+    transform: translateZ(20px);
+  }
+
+  .hero-card-scene:hover .hero-card-front {
+    transform: translateZ(42px);
   }
 }
 
@@ -275,7 +318,12 @@ html[data-page-theme='dark'] ::selection {
   .animate-marquee,
   .animate-marquee-rev,
   .animate-floaty,
-  .animate-ping {
+  .animate-ping,
+  .hero-card-depth,
+  .hero-card-back,
+  .hero-card-front {
     animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
 }

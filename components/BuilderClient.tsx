@@ -313,7 +313,7 @@ export default function BuilderClient() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <header className="flex items-center justify-between gap-3 border-b border-ink/10 bg-paper px-4 py-2.5">
+      <header className="builder-header flex items-center justify-between gap-3 border-b border-ink/10 bg-paper/90 px-4 py-2.5 backdrop-blur-xl">
         <Logo />
         <div className="flex items-center gap-2">
           <PageThemeToggle />
@@ -343,7 +343,9 @@ export default function BuilderClient() {
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
                 className={`rounded-lg px-2 py-1.5 text-sm font-medium transition ${
-                  tab === t.id ? 'bg-ink text-paper' : 'text-ink/65 hover:bg-ink/5 hover:text-ink'
+                  tab === t.id
+                    ? 'bg-card text-accent shadow-sm ring-1 ring-ink/10'
+                    : 'text-ink/65 hover:bg-accent-soft/50 hover:text-ink'
                 }`}
               >
                 {t.label}

@@ -591,7 +591,7 @@ export function Preview({
             <p>
               {cfg.repos.map((r) => (
                 <span key={r} style={{ display: 'inline-block', marginRight: 8, marginBottom: 8 }}>
-                  <SvgImg alt={r} svg={repoCardSvg(data.repos[r.toLowerCase()] ?? sampleRepo(r), s.template, cfg.theme)} />
+                  <SvgImg alt={r} svg={repoCardSvg(data.repos[r.toLowerCase()] ?? sampleRepo(r), s.template, cfg.theme)} maxWidth={180} />
                 </span>
               ))}
             </p>

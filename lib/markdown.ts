@@ -371,11 +371,11 @@ function rawSectionMarkdown(cfg: Config, s: SectionDef): string {
       if (!cfg.repos.length) return '';
       const cards = cfg.repos.map((full) => {
         const url = imageUrl(cfg, 'card', { repo: full, template: s.template });
-        return `[![${full}](${url})](https://github.com/${full})`;
+        return `<td align="center"><a href="${escHtml(`https://github.com/${full}`)}"><img src="${escHtml(url)}" width="180" alt="${escHtml(full)}" /></a></td>`;
       });
       const rows: string[] = [];
-      for (let i = 0; i < cards.length; i += 2) rows.push(cards.slice(i, i + 2).join(' '));
-      return `${h2(s)}${rows.join('\n\n')}`;
+      for (let i = 0; i < cards.length; i += 5) rows.push(`<tr>\n${cards.slice(i, i + 5).join('\n')}\n</tr>`);
+      return `${h2(s)}<table>\n${rows.join('\n')}\n</table>`;
     }
 
     case 'activity': {

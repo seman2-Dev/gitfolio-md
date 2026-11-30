@@ -81,7 +81,7 @@ const STEPS: [string, string][] = [
 
 const STATS = [
   { value: String(SECTION_ORDER.length), label: 'Sections' },
-  { value: String(SECTION_ORDER.length * 5), label: 'Designs' },
+  { value: String(Object.values(SECTION_META).reduce((total, section) => total + section.templates.length, 0)), label: 'Designs' },
   { value: String(PRESETS.length), label: 'Themes' },
   { value: 'MIT', label: 'License' },
 ];
@@ -198,31 +198,33 @@ export default function Home() {
             </div>
 
             {/* Floating card stack */}
-            <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <div className="hero-card-scene relative mx-auto w-full max-w-xl lg:max-w-none">
               <div className="absolute -inset-8 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent/25 via-accent-soft/60 to-transparent blur-2xl" aria-hidden="true" />
 
-              <div className="rotate-[-1.5deg] transition-transform duration-300 hover:rotate-0">
-                <div className="animate-floaty rounded-2xl border border-ink/10 bg-card p-2 shadow-soft" style={{ animationDelay: '0.4s' }}>
-                  <Img svg={heroBanner} alt="Sample profile banner in the Tokyo Night theme" className="w-full rounded-xl" />
-                </div>
-              </div>
-
-              <div className="relative z-10 -mt-10 grid grid-cols-2 gap-4 px-4 sm:px-8">
-                <div className="rotate-[-1deg] transition-transform duration-300 hover:rotate-0">
-                  <div className="animate-floaty rounded-2xl border border-ink/10 bg-card p-2 shadow-soft" style={{ animationDelay: '1.2s' }}>
-                    <Img svg={heroRepo} alt="Sample repository card in the Dracula theme" className="w-full rounded-xl" />
+              <div className="hero-card-depth">
+                <div className="hero-card-back rotate-[-1.5deg] transition-transform duration-300 hover:rotate-0">
+                  <div className="animate-floaty rounded-2xl border border-ink/10 bg-card p-2 shadow-soft" style={{ animationDelay: '0.4s' }}>
+                    <Img svg={heroBanner} alt="Sample profile banner in the Tokyo Night theme" className="w-full rounded-xl" />
                   </div>
                 </div>
-                <div className="rotate-[1.25deg] transition-transform duration-300 hover:rotate-0">
-                  <div className="animate-floaty rounded-2xl border border-ink/10 bg-card p-2 shadow-soft" style={{ animationDelay: '2s' }}>
-                    <Img svg={heroStats} alt="Sample statistics card in the Midnight theme" className="w-full rounded-xl" />
+
+                <div className="hero-card-front relative z-10 -mt-10 grid grid-cols-2 gap-4 px-4 sm:px-8">
+                  <div className="rotate-[-1deg] transition-transform duration-300 hover:rotate-0">
+                    <div className="animate-floaty rounded-2xl border border-ink/10 bg-card p-2 shadow-soft" style={{ animationDelay: '1.2s' }}>
+                      <Img svg={heroRepo} alt="Sample repository card in the Dracula theme" className="w-full rounded-xl" />
+                    </div>
+                  </div>
+                  <div className="rotate-[1.25deg] transition-transform duration-300 hover:rotate-0">
+                    <div className="animate-floaty rounded-2xl border border-ink/10 bg-card p-2 shadow-soft" style={{ animationDelay: '2s' }}>
+                      <Img svg={heroStats} alt="Sample statistics card in the Midnight theme" className="w-full rounded-xl" />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="absolute -bottom-5 left-2 flex items-center gap-2 rounded-full border border-ink/10 bg-card/85 px-3.5 py-1.5 text-xs font-medium shadow-soft backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                Five designs per section
+                <div className="absolute -bottom-5 left-2 flex items-center gap-2 rounded-full border border-ink/10 bg-card/85 px-3.5 py-1.5 text-xs font-medium shadow-soft backdrop-blur [transform:translateZ(36px)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  {SECTION_META[SECTION_ORDER[0]].templates.length} designs per section
+                </div>
               </div>
             </div>
           </div>
